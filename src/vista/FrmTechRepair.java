@@ -28,15 +28,283 @@ public class FrmTechRepair extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        buttonGroup1 = new javax.swing.ButtonGroup();
+        jInternalFrame1 = new javax.swing.JInternalFrame();
+        pnlDatosGenerales = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         txtCliente = new javax.swing.JTextField();
-        jTextField2 = new javax.swing.JTextField();
+        lblFallaReportada = new javax.swing.JLabel();
+        txtFalla = new javax.swing.JTextField();
+        lblHoras = new javax.swing.JLabel();
+        spnHoras = new javax.swing.JSpinner();
+        lblTipoEquipo = new javax.swing.JLabel();
+        cmbTipoEquipo = new javax.swing.JComboBox<>();
+        jLabel2 = new javax.swing.JLabel();
+        rbNormal = new javax.swing.JRadioButton();
+        rbPrioritario = new javax.swing.JRadioButton();
+        rbGarantia = new javax.swing.JRadioButton();
+        chkRespaldoDatos = new javax.swing.JCheckBox();
+        chkLimpiezaInterna = new javax.swing.JCheckBox();
+        jPanel1 = new javax.swing.JPanel();
+        lblSistemaOperativo = new javax.swing.JLabel();
+        cmbSistemaOperativo = new javax.swing.JComboBox<>();
+        chkEsGamer = new javax.swing.JCheckBox();
+        chkCambioPantalla = new javax.swing.JCheckBox();
+        chkRepuestoImportado = new javax.swing.JCheckBox();
+        lblCantidadControles = new javax.swing.JLabel();
+        spnCantidadControles = new javax.swing.JSpinner();
+        jPanel2 = new javax.swing.JPanel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tblOrdenes = new javax.swing.JTable();
+        btnRegistrar = new javax.swing.JButton();
+        btnAvanzarEstado = new javax.swing.JButton();
+        lblFiltroEstado = new javax.swing.JLabel();
+        cmbFiltroEstado = new javax.swing.JComboBox<>();
+        lblRecaudacionTotal = new javax.swing.JLabel();
+
+        jInternalFrame1.setVisible(true);
+
+        javax.swing.GroupLayout jInternalFrame1Layout = new javax.swing.GroupLayout(jInternalFrame1.getContentPane());
+        jInternalFrame1.getContentPane().setLayout(jInternalFrame1Layout);
+        jInternalFrame1Layout.setHorizontalGroup(
+            jInternalFrame1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 0, Short.MAX_VALUE)
+        );
+        jInternalFrame1Layout.setVerticalGroup(
+            jInternalFrame1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 0, Short.MAX_VALUE)
+        );
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("Sistema de Gestión de Reparaciones - TechRepair");
 
-        jLabel1.setText("Cliente");
+        pnlDatosGenerales.setBorder(javax.swing.BorderFactory.createTitledBorder("Datos Generales "));
 
-        txtCliente.addActionListener(this::txtClienteActionPerformed);
+        jLabel1.setText("Cliente:");
+
+        lblFallaReportada.setText("Falla reportada:");
+
+        txtFalla.addActionListener(this::txtFallaActionPerformed);
+
+        lblHoras.setText("Horas mano de obra:");
+
+        spnHoras.setModel(new javax.swing.SpinnerNumberModel(1, 1, 40, 1));
+
+        lblTipoEquipo.setText("Tipo de equipo:");
+
+        cmbTipoEquipo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Smartphone ", "Laptop", "Consola de Videojuegos", " " }));
+
+        jLabel2.setText("Nivel de urgencia:");
+
+        buttonGroup1.add(rbNormal);
+        rbNormal.setSelected(true);
+        rbNormal.setText("Normal");
+
+        buttonGroup1.add(rbPrioritario);
+        rbPrioritario.setText("Prioritario");
+        rbPrioritario.addActionListener(this::rbPrioritarioActionPerformed);
+
+        buttonGroup1.add(rbGarantia);
+        rbGarantia.setText("Garantia");
+
+        chkRespaldoDatos.setText("Respaldo de datos");
+
+        chkLimpiezaInterna.setText("Limpieza interna");
+
+        javax.swing.GroupLayout pnlDatosGeneralesLayout = new javax.swing.GroupLayout(pnlDatosGenerales);
+        pnlDatosGenerales.setLayout(pnlDatosGeneralesLayout);
+        pnlDatosGeneralesLayout.setHorizontalGroup(
+            pnlDatosGeneralesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlDatosGeneralesLayout.createSequentialGroup()
+                .addGroup(pnlDatosGeneralesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlDatosGeneralesLayout.createSequentialGroup()
+                        .addContainerGap()
+                        .addGroup(pnlDatosGeneralesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblFallaReportada)
+                            .addComponent(jLabel1)
+                            .addComponent(lblHoras)
+                            .addComponent(lblTipoEquipo)
+                            .addComponent(jLabel2))
+                        .addGroup(pnlDatosGeneralesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(pnlDatosGeneralesLayout.createSequentialGroup()
+                                .addGap(40, 40, 40)
+                                .addGroup(pnlDatosGeneralesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(spnHoras, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(txtCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 227, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(txtFalla, javax.swing.GroupLayout.PREFERRED_SIZE, 229, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(cmbTipoEquipo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGroup(pnlDatosGeneralesLayout.createSequentialGroup()
+                                .addGap(54, 54, 54)
+                                .addComponent(rbNormal)
+                                .addGap(11, 11, 11)
+                                .addComponent(rbPrioritario)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(rbGarantia))))
+                    .addGroup(pnlDatosGeneralesLayout.createSequentialGroup()
+                        .addGap(29, 29, 29)
+                        .addComponent(chkRespaldoDatos)
+                        .addGap(18, 18, 18)
+                        .addComponent(chkLimpiezaInterna)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        pnlDatosGeneralesLayout.setVerticalGroup(
+            pnlDatosGeneralesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlDatosGeneralesLayout.createSequentialGroup()
+                .addGroup(pnlDatosGeneralesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtCliente, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel1))
+                .addGap(18, 18, 18)
+                .addGroup(pnlDatosGeneralesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblFallaReportada)
+                    .addComponent(txtFalla, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(pnlDatosGeneralesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblHoras)
+                    .addComponent(spnHoras, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(pnlDatosGeneralesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblTipoEquipo)
+                    .addComponent(cmbTipoEquipo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(pnlDatosGeneralesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlDatosGeneralesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(rbNormal)
+                        .addComponent(rbGarantia)
+                        .addComponent(rbPrioritario))
+                    .addComponent(jLabel2))
+                .addGap(24, 24, 24)
+                .addGroup(pnlDatosGeneralesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(chkRespaldoDatos)
+                    .addComponent(chkLimpiezaInterna))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder("Datos específicos"));
+
+        lblSistemaOperativo.setText("Sistema operativo:");
+
+        cmbSistemaOperativo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Android", "iOS" }));
+
+        chkEsGamer.setText("Es laptop Gamer");
+        chkEsGamer.addActionListener(this::chkEsGamerActionPerformed);
+
+        chkCambioPantalla.setText("Cambio de pantalla");
+
+        chkRepuestoImportado.setText("Repuesto importado");
+
+        lblCantidadControles.setText("Cantidad de controles:");
+
+        spnCantidadControles.setModel(new javax.swing.SpinnerNumberModel(0, 0, 4, 1));
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(22, 22, 22)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(chkEsGamer)
+                    .addComponent(chkCambioPantalla)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(lblSistemaOperativo)
+                        .addGap(31, 31, 31)
+                        .addComponent(cmbSistemaOperativo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(chkRepuestoImportado)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(lblCantidadControles)
+                        .addGap(18, 18, 18)
+                        .addComponent(spnCantidadControles, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblSistemaOperativo)
+                    .addComponent(cmbSistemaOperativo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(26, 26, 26)
+                .addComponent(chkEsGamer)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(chkCambioPantalla, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(chkRepuestoImportado)
+                .addGap(25, 25, 25)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblCantidadControles)
+                    .addComponent(spnCantidadControles, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(71, Short.MAX_VALUE))
+        );
+
+        jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder("Órdenes registradas"));
+
+        tblOrdenes.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Orden", "Cliente", "Tipo", "Especificacion ", "Urgencia", "Estado", "Presupuesto"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        jScrollPane1.setViewportView(tblOrdenes);
+
+        btnRegistrar.setText("Registrar Orden");
+
+        btnAvanzarEstado.setText("Avanzar Estado");
+
+        lblFiltroEstado.setText("Filtrar por estado:");
+
+        cmbFiltroEstado.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "TODOS", "RECIBIDO", "EN_DIAGNOSTICO", "LISTO_ENTREGA" }));
+
+        lblRecaudacionTotal.setText("Recaudación total proyectada: L. 0.00");
+
+        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+        jPanel2.setLayout(jPanel2Layout);
+        jPanel2Layout.setHorizontalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 514, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGap(6, 6, 6)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(btnRegistrar)
+                                    .addComponent(lblFiltroEstado))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(cmbFiltroEstado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(btnAvanzarEstado)))
+                            .addComponent(lblRecaudacionTotal))))
+                .addContainerGap(14, Short.MAX_VALUE))
+        );
+        jPanel2Layout.setVerticalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 271, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnRegistrar)
+                    .addComponent(btnAvanzarEstado))
+                .addGap(26, 26, 26)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblFiltroEstado)
+                    .addComponent(cmbFiltroEstado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(26, 26, 26)
+                .addComponent(lblRecaudacionTotal)
+                .addContainerGap(40, Short.MAX_VALUE))
+        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -45,33 +313,41 @@ public class FrmTechRepair extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(27, 27, 27)
-                        .addComponent(txtCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(155, 155, 155)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(pnlDatosGenerales, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(45, 45, 45)
-                        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(713, Short.MAX_VALUE))
+                        .addGap(141, 141, 141)
+                        .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(53, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(58, 58, 58)
-                .addComponent(jLabel1)
+                .addGap(22, 22, 22)
+                .addComponent(pnlDatosGenerales, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txtCliente, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(548, Short.MAX_VALUE))
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void txtClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtClienteActionPerformed
+    private void txtFallaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtFallaActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_txtClienteActionPerformed
+    }//GEN-LAST:event_txtFallaActionPerformed
+
+    private void rbPrioritarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rbPrioritarioActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_rbPrioritarioActionPerformed
+
+    private void chkEsGamerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkEsGamerActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_chkEsGamerActionPerformed
 
     /**
      * @param args the command line arguments
@@ -99,8 +375,38 @@ public class FrmTechRepair extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAvanzarEstado;
+    private javax.swing.JButton btnRegistrar;
+    private javax.swing.ButtonGroup buttonGroup1;
+    private javax.swing.JCheckBox chkCambioPantalla;
+    private javax.swing.JCheckBox chkEsGamer;
+    private javax.swing.JCheckBox chkLimpiezaInterna;
+    private javax.swing.JCheckBox chkRepuestoImportado;
+    private javax.swing.JCheckBox chkRespaldoDatos;
+    private javax.swing.JComboBox<String> cmbFiltroEstado;
+    private javax.swing.JComboBox<String> cmbSistemaOperativo;
+    private javax.swing.JComboBox<String> cmbTipoEquipo;
+    private javax.swing.JInternalFrame jInternalFrame1;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JTextField jTextField2;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel lblCantidadControles;
+    private javax.swing.JLabel lblFallaReportada;
+    private javax.swing.JLabel lblFiltroEstado;
+    private javax.swing.JLabel lblHoras;
+    private javax.swing.JLabel lblRecaudacionTotal;
+    private javax.swing.JLabel lblSistemaOperativo;
+    private javax.swing.JLabel lblTipoEquipo;
+    private javax.swing.JPanel pnlDatosGenerales;
+    private javax.swing.JRadioButton rbGarantia;
+    private javax.swing.JRadioButton rbNormal;
+    private javax.swing.JRadioButton rbPrioritario;
+    private javax.swing.JSpinner spnCantidadControles;
+    private javax.swing.JSpinner spnHoras;
+    private javax.swing.JTable tblOrdenes;
     private javax.swing.JTextField txtCliente;
+    private javax.swing.JTextField txtFalla;
     // End of variables declaration//GEN-END:variables
 }
